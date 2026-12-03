@@ -115,3 +115,53 @@ button, .button {
     background: #e1f2ed;
     border-radius: .35rem;
 }
+
+.form-panel { max-width: 40rem; }
+
+.actions, .section-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+}
+
+.section-heading {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.section-heading h1, .hint { margin: 0; }
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+.hint {
+    color: #415266;
+    font-size: .9rem;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+td, th {
+    padding: .65rem .7rem;
+    border-bottom: 1px solid #d8e0e3;
+    vertical-align: top;
+}
+
+thead { background: #f4f6f7; }
+
+.pagination {
+    justify-content: flex-start;
+    margin-top: 1rem;
+}

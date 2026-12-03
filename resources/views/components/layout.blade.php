@@ -14,6 +14,14 @@
             <a class="brand" href="{{ route('dashboard') }}">{{ config('app.name') }}</a>
             @auth
                 <nav aria-label="Menú principal">
+                    @can('manage-users')
+                        <a href="{{ route('users.index') }}">Usuarios</a>
+                    @endcan
+                    @can('operate-store')
+                        <a href="{{ route('categories.index') }}">Categorías</a>
+                        <a href="{{ route('products.index') }}">Productos</a>
+                        <a href="{{ route('sales.index') }}">Ventas</a>
+                    @endcan
                     <form action="{{ route('logout') }}" method="post">
                         @csrf
                         <button class="secondary" type="submit">Cerrar sesión</button>

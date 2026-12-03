@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function (): void {
@@ -12,5 +16,19 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware(['auth', 'auth.session'])->group(function (): void {
     Route::view('/', 'dashboard')->name('dashboard');
+
+    Route::middleware('can:manage-users')->group(function (): void {
+        Route::resource('usuarios', UserController::class)->parameters(['usuarios' => 'user'])
+            ->names('users')->only(['index', 'create', 'store', 'edit', 'update']);
+    });
+
+    Route::middleware('can:operate-store')->group(function (): void {
+        Route::resource('categorias', CategoryController::class)->parameters(['categorias' => 'category'])
+            ->names('categories')->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::resource('productos', ProductController::class)->parameters(['productos' => 'product'])
+            ->names('products')->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::resource('ventas', SaleController::class)->names('sales')->only(['index', 'create', 'store']);
+    });
+
     Route::post('/salir', [LoginController::class, 'destroy'])->block()->name('logout');
 });
