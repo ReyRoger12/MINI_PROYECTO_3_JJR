@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('content')<h1>Editar producto</h1><form method="post" enctype="multipart/form-data" action="{{ route('products.update',$product) }}">@csrf @method('PUT') @include('products.form')<button>Actualizar</button></form>@endsection
