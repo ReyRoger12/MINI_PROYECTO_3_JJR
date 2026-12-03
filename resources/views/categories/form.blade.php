@@ -1,1 +1,0 @@
-<label>Nombre</label><input name="name" value="{{ old('name',$category->name??'') }}" minlength="3" maxlength="80" required><label>Descripción</label><textarea name="description" maxlength="500">{{ old('description',$category->description??'') }}</textarea>

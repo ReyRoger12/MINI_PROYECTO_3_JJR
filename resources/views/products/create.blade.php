@@ -1,1 +1,0 @@
-@extends('layouts.app') @section('content')<h1>Nuevo producto</h1><form method="post" enctype="multipart/form-data" action="{{ route('products.store') }}">@csrf @include('products.form')<button>Guardar producto</button></form>@endsection
