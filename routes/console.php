@@ -1,6 +1,3 @@
 <?php
-
-use App\Models\LoginChallenge;
-use Illuminate\Support\Facades\Schedule;
-
-Schedule::command('model:prune', ['--model' => [LoginChallenge::class]])->daily();
+use Illuminate\Support\Facades\Artisan;
+Artisan::command('mercado:about', function () { $this->info('Mercado Seguro - Laravel 12'); })->purpose('Muestra información del proyecto');
